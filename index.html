@@ -700,9 +700,60 @@
             box-shadow: 0 0 10px rgba(var(--theme-secondary-rgb), .55);
         }
         a:focus-visible, button:focus-visible { outline-color: var(--theme-highlight); }
+        /* Header: Instagram e logo personale sono due link indipendenti. */
+        .top-social-links {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 0;
+        }
+        .top-insta-link {
+            width: 30px;
+            height: 30px;
+            padding: 0;
+            border: 0 !important;
+            border-radius: 0;
+            background: transparent !important;
+            box-shadow: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--theme-highlight);
+            transition: color .2s ease, transform .2s ease;
+        }
+        .top-insta-link:hover {
+            border: 0 !important;
+            background: transparent !important;
+            color: var(--theme-highlight);
+            transform: translateY(-2px);
+        }
+        .top-insta-badge {
+            width: 30px;
+            height: 30px;
+            border-radius: 0;
+            background: transparent !important;
+            color: var(--theme-highlight);
+        }
+        .top-logo-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 30px;
+            height: 30px;
+            text-decoration: none;
+            border: 0;
+            outline-offset: 4px;
+        }
         .top-custom-logo {
-            display: block; width: 30px; height: 30px; object-fit: contain;
-            flex: 0 0 30px; margin-left: -3px;
+            display: block;
+            width: 30px;
+            height: 30px;
+            object-fit: contain;
+            flex: 0 0 30px;
+            /* Usa l'alpha del PNG come maschera: il logo assume il colore accentivo del tema. */
+            background-color: var(--theme-highlight);
+            -webkit-mask: url("assets/logo.png") center / contain no-repeat;
+            mask: url("assets/logo.png") center / contain no-repeat;
         }
 
         @media (max-width: 420px) {
@@ -724,17 +775,20 @@
         
         <!-- Barra superiore con link Instagram zedjay e selettore IT / EN -->
         <div class="top-bar">
-            <a href="https://www.instagram.com/zamakazedjay/" target="_blank" rel="noopener noreferrer" class="top-insta-link">
-                <span class="top-insta-badge" aria-hidden="true">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-                        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-                        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-                        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-                    </svg>
-                </span>
-                <img class="top-custom-logo" src="assets/logo.png" alt="Logo personale" onerror="this.style.display='none'">
-                <span>zedjay</span>
-            </a>
+            <div class="top-social-links">
+                <a href="https://www.instagram.com/zamakazedjay/" target="_blank" rel="noopener noreferrer" class="top-insta-link" aria-label="Instagram Zedjay">
+                    <span class="top-insta-badge" aria-hidden="true">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                        </svg>
+                    </span>
+                </a>
+                <a href="https://zammacco8-dev.github.io/zedjay/" target="_blank" rel="noopener noreferrer" class="top-logo-link" aria-label="Apri il sito Zedjay">
+                    <span class="top-custom-logo" role="img" aria-label="Logo Zedjay"></span>
+                </a>
+            </div>
             <div class="lang-switch" role="group" aria-label="Language switcher">
                 <button type="button" class="lang-btn active" id="btn-it" aria-label="Italiano" aria-pressed="true" onclick="setLang('it')">IT</button>
                 <button type="button" class="lang-btn" id="btn-en" aria-label="English" aria-pressed="false" onclick="setLang('en')">EN</button>
