@@ -822,32 +822,7 @@
         </div>
 
         <div class="product-marquee" aria-label="Prodotti Native Instruments e iZotope">
-            <div class="marquee-track">
-                <div class="marquee-group">
-                    <span class="marquee-item">KONTAKT</span><span class="marquee-dot"></span>
-                    <span class="marquee-item">KOMPLETE</span><span class="marquee-dot"></span>
-                    <span class="marquee-item">MASCHINE</span><span class="marquee-dot"></span>
-                    <span class="marquee-item">TRAKTOR</span><span class="marquee-dot"></span>
-                    <span class="marquee-item">KONTROL</span><span class="marquee-dot"></span>
-                    <span class="marquee-item">OZONE</span><span class="marquee-dot"></span>
-                    <span class="marquee-item">RX</span><span class="marquee-dot"></span>
-                    <span class="marquee-item">NEUTRON</span><span class="marquee-dot"></span>
-                    <span class="marquee-item">NECTAR</span><span class="marquee-dot"></span>
-                    <span class="marquee-item">ABSYNTH</span><span class="marquee-dot"></span>
-                </div>
-                <div class="marquee-group" aria-hidden="true">
-                    <span class="marquee-item">KONTAKT</span><span class="marquee-dot"></span>
-                    <span class="marquee-item">KOMPLETE</span><span class="marquee-dot"></span>
-                    <span class="marquee-item">MASCHINE</span><span class="marquee-dot"></span>
-                    <span class="marquee-item">TRAKTOR</span><span class="marquee-dot"></span>
-                    <span class="marquee-item">KONTROL</span><span class="marquee-dot"></span>
-                    <span class="marquee-item">OZONE</span><span class="marquee-dot"></span>
-                    <span class="marquee-item">RX</span><span class="marquee-dot"></span>
-                    <span class="marquee-item">NEUTRON</span><span class="marquee-dot"></span>
-                    <span class="marquee-item">NECTAR</span><span class="marquee-dot"></span>
-                    <span class="marquee-item">ABSYNTH</span><span class="marquee-dot"></span>
-                </div>
-            </div>
+            <div class="marquee-track" id="product-marquee-track"></div>
         </div>
 
         <!-- Sezione 1: SENZA SFONDO - Italian Ambassador, Tester & Tech Support -->
@@ -917,6 +892,55 @@
     </main>
 
     <script>
+        /*
+         * PAROLE DELLA FASCIA SCORREVOLE
+         * Modifica, aggiungi o elimina i nomi soltanto in questo elenco.
+         * Non serve intervenire sull'HTML: la duplicazione è automatica.
+         */
+        const marqueeWords = [
+            "KONTAKT",
+            "KOMPLETE",
+            "MASCHINE",
+            "TRAKTOR",
+            "KONTROL",
+            "OZONE",
+            "RX",
+            "NEUTRON",
+            "NECTAR",
+            "ABSYNTH"
+        ];
+
+        function renderProductMarquee() {
+            const track = document.getElementById("product-marquee-track");
+            if (!track) return;
+
+            // Due gruppi identici permettono lo scorrimento continuo.
+            for (let groupIndex = 0; groupIndex < 2; groupIndex++) {
+                const group = document.createElement("div");
+                group.className = "marquee-group";
+
+                if (groupIndex === 1) {
+                    group.setAttribute("aria-hidden", "true");
+                }
+
+                marqueeWords.forEach((word) => {
+                    const item = document.createElement("span");
+                    item.className = "marquee-item";
+                    item.textContent = word;
+                    group.appendChild(item);
+
+                    const dot = document.createElement("span");
+                    dot.className = "marquee-dot";
+                    dot.setAttribute("aria-hidden", "true");
+                    group.appendChild(dot);
+                });
+
+                track.appendChild(group);
+            }
+        }
+
+        renderProductMarquee();
+
         const translations = {
             it: {
                 heroTitle: "Native Instrument Partner &amp; Product Specialist",
